@@ -1,0 +1,101 @@
+name,price,category,attributes
+Apple iPhone 16 Pro,1199.00,Smartphones,Storage:256GB;Color:Black Titanium;Display:6.3 inch OLED;Battery:3274mAh;OS:iOS 18
+Samsung Galaxy S25 Ultra,1299.00,Smartphones,Storage:512GB;Color:Titanium Gray;Display:6.9 inch Dynamic AMOLED;Battery:5000mAh;OS:Android 15
+Google Pixel 9 Pro,999.00,Smartphones,Storage:128GB;Color:Obsidian;Display:6.3 inch LTPO OLED;Battery:4700mAh;OS:Android 15
+OnePlus 13,799.00,Smartphones,Storage:256GB;Color:Midnight Ocean;Display:6.82 inch AMOLED;Battery:6000mAh;OS:OxygenOS 15
+Sony Xperia 1 VI,1099.00,Smartphones,Storage:256GB;Color:Black;Display:6.5 inch 4K OLED;Battery:5000mAh;OS:Android 14
+Xiaomi 15 Pro,899.00,Smartphones,Storage:512GB;Color:White;Display:6.73 inch AMOLED;Battery:6100mAh;OS:HyperOS 2
+Motorola Edge 50 Ultra,699.00,Smartphones,Storage:512GB;Color:Nordic Wood;Display:6.7 inch pOLED;Battery:4500mAh;OS:Android 14
+Nothing Phone 3,599.00,Smartphones,Storage:256GB;Color:White;Display:6.67 inch AMOLED;Battery:5000mAh;OS:Nothing OS 3
+Asus ROG Phone 9,1099.00,Smartphones,Storage:512GB;Color:Phantom Black;Display:6.78 inch AMOLED 165Hz;Battery:5800mAh;OS:Android 15
+Samsung Galaxy A55,449.00,Smartphones,Storage:128GB;Color:Awesome Lilac;Display:6.6 inch Super AMOLED;Battery:5000mAh;OS:Android 15
+Apple MacBook Pro 16,2499.00,Laptops,Processor:Apple M4 Pro;RAM:24GB;Storage:512GB SSD;Display:16.2 inch Liquid Retina XDR;Battery:22 hours
+Dell XPS 15,1799.00,Laptops,Processor:Intel Core Ultra 7;RAM:32GB;Storage:1TB SSD;Display:15.6 inch OLED Touch;Battery:13 hours
+Lenovo ThinkPad X1 Carbon,1649.00,Laptops,Processor:Intel Core Ultra 5;RAM:16GB;Storage:512GB SSD;Display:14 inch IPS;Battery:15 hours
+ASUS ZenBook Pro 14,1299.00,Laptops,Processor:Intel Core i9;RAM:32GB;Storage:1TB SSD;Display:14.5 inch OLED;Battery:10 hours
+HP Spectre x360 14,1499.00,Laptops,Processor:Intel Core Ultra 7;RAM:32GB;Storage:1TB SSD;Display:14 inch OLED Touch;Battery:17 hours
+Microsoft Surface Laptop 6,1399.00,Laptops,Processor:Intel Core Ultra 5;RAM:16GB;Storage:512GB SSD;Display:13.5 inch PixelSense;Battery:19 hours
+Razer Blade 16,2999.00,Laptops,Processor:Intel Core i9;RAM:32GB;Storage:1TB SSD;Display:16 inch QHD+ 240Hz;GPU:NVIDIA RTX 4090
+LG Gram 17,1599.00,Laptops,Processor:Intel Core Ultra 7;RAM:32GB;Storage:1TB SSD;Display:17 inch IPS;Battery:21 hours
+Acer Swift X 14,999.00,Laptops,Processor:AMD Ryzen 7;RAM:16GB;Storage:512GB SSD;Display:14.5 inch OLED;GPU:NVIDIA RTX 4050
+Samsung Galaxy Book4 Pro,1449.00,Laptops,Processor:Intel Core Ultra 7;RAM:16GB;Storage:512GB SSD;Display:16 inch Dynamic AMOLED;Battery:22 hours
+Sony WH-1000XM6,349.00,Audio,Type:Over-ear headphones;Connectivity:Bluetooth 5.3;Battery:30 hours;Noise Cancellation:Active;Color:Black
+Apple AirPods Pro 2,249.00,Audio,Type:In-ear earbuds;Connectivity:Bluetooth 5.3;Battery:6 hours;Noise Cancellation:Active;Color:White
+Bose QuietComfort Ultra,379.00,Audio,Type:Over-ear headphones;Connectivity:Bluetooth 5.3;Battery:24 hours;Noise Cancellation:Active;Color:Black
+Sennheiser Momentum 4,279.00,Audio,Type:Over-ear headphones;Connectivity:Bluetooth 5.2;Battery:60 hours;Noise Cancellation:Active;Color:White
+JBL Flip 7,149.00,Audio,Type:Portable speaker;Connectivity:Bluetooth 5.3;Battery:12 hours;Waterproof:IP67;Color:Blue
+Bang & Olufsen Beoplay H95,799.00,Audio,Type:Over-ear headphones;Connectivity:Bluetooth 5.1;Battery:38 hours;Noise Cancellation:Active;Color:Gold
+Marshall Emberton III,129.00,Audio,Type:Portable speaker;Connectivity:Bluetooth 5.3;Battery:30 hours;Waterproof:IP67;Color:Black
+Sonos Era 300,449.00,Audio,Type:Smart speaker;Connectivity:Wi-Fi 6;Surround:Dolby Atmos;Color:Black;Assistant:Alexa
+Jabra Evolve2 85,449.00,Audio,Type:Over-ear headphones;Connectivity:Bluetooth 5.2;Battery:37 hours;Noise Cancellation:Active;Microphone:8-mic array
+Technics EAH-AZ80,249.00,Audio,Type:In-ear earbuds;Connectivity:Bluetooth 5.3;Battery:7 hours;Noise Cancellation:Active;Multipoint:3 devices
+Sony Alpha 7R V,3499.00,Cameras,Sensor:61MP Full-Frame BSI CMOS;Stabilization:5-axis IBIS;Video:8K;Autofocus:AI-based;Mount:Sony E
+Canon EOS R5 Mark II,4299.00,Cameras,Sensor:45MP Full-Frame CMOS;Stabilization:8-stop IBIS;Video:8K RAW;Autofocus:Dual Pixel;Mount:Canon RF
+Nikon Z8,3999.00,Cameras,Sensor:45.7MP Full-Frame BSI CMOS;Stabilization:6-stop VR;Video:8K;Autofocus:Subject detection;Mount:Nikon Z
+Fujifilm X-T5,1699.00,Cameras,Sensor:40.2MP APS-C X-Trans;Stabilization:7-stop IBIS;Video:6.2K;Film Simulation:20 modes;Mount:Fujifilm X
+OM System OM-5,999.00,Cameras,Sensor:20.4MP Micro Four Thirds;Stabilization:7.5-stop IBIS;Video:4K;Weatherproof:IP53;Mount:MFT
+Sony ZV-E10 II,799.00,Cameras,Sensor:26.1MP APS-C;Stabilization:Electronic;Video:4K 60fps;Autofocus:AI tracking;Mount:Sony E
+GoPro Hero 13 Black,399.00,Cameras,Sensor:27MP;Stabilization:HyperSmooth 7.0;Video:5.3K 60fps;Waterproof:10m;Battery:Enduro
+DJI Osmo Pocket 3,519.00,Cameras,Sensor:1-inch CMOS;Stabilization:3-axis gimbal;Video:4K 120fps;Screen:2 inch rotatable;Tracking:ActiveTrack 6.0
+Insta360 X4,499.00,Cameras,Sensor:Dual 1/2-inch;Resolution:8K 360°;Stabilization:FlowState;Waterproof:10m;Storage:microSD
+Panasonic Lumix S5 IIX,1999.00,Cameras,Sensor:24.2MP Full-Frame;Stabilization:5-axis IBIS;Video:6K;Autofocus:Phase detection;Mount:Leica L
+Sony PlayStation 5 Pro,699.00,Gaming,Storage:2TB SSD;GPU:Custom RDNA;Resolution:8K support;Ray Tracing:Enhanced;Color:White
+Xbox Series X,499.00,Gaming,Storage:1TB NVMe SSD;GPU:12 TFLOPS;Resolution:4K 120fps;Ray Tracing:DirectX;Color:Black
+Nintendo Switch 2,449.00,Gaming,Display:8 inch LCD;Storage:256GB;Connectivity:Wi-Fi 6;Joy-Con:Magnetic;Battery:5 hours
+Valve Steam Deck OLED,549.00,Gaming,Display:7.4 inch OLED;Storage:512GB NVMe;Processor:AMD APU;Battery:12 hours;OS:SteamOS
+Asus ROG Ally X,799.00,Gaming,Display:7 inch IPS 120Hz;Processor:AMD Ryzen Z1 Extreme;RAM:24GB;Storage:1TB;Battery:24Whr
+Razer Edge,399.00,Gaming,Display:6.8 inch AMOLED 144Hz;Processor:Snapdragon G3x Gen 1;RAM:8GB;Storage:128GB;Connectivity:Wi-Fi 6E
+PlayStation VR2,549.00,Gaming,Display:Dual 2000x2040 OLED;Tracking:Eye tracking;Controllers:Sense;Haptics:Advanced;Connection:USB-C
+Meta Quest 3,499.00,Gaming,Display:Dual pancake lens;Resolution:2064x2208;Processor:Snapdragon XR2 Gen 2;RAM:8GB;Storage:128GB
+Logitech G Pro X Superlight 2,159.00,Gaming,Sensor:HERO 25K;DPI:100-25600;Weight:60g;Connectivity:Wireless 2.4GHz;Battery:95 hours
+SteelSeries Arctis Nova Pro,349.00,Gaming,Type:Over-ear headset;Connectivity:Dual wireless;Noise Cancellation:Active;Battery:22 hours;Microphone:Retractable
+Amazon Echo Hub,179.00,Smart Home,Display:8 inch touch;Connectivity:Wi-Fi 6 + Zigbee;Protocol:Matter;Color:White;Assistant:Alexa
+Philips Hue Starter Kit,199.00,Smart Home,Bulbs:4x E27 806lm;Bridge:Hue Bridge;Connectivity:Zigbee;Protocol:Matter;Colors:16 million
+Google Nest Hub Max,229.00,Smart Home,Display:10 inch HD;Connectivity:Wi-Fi + Bluetooth;Camera:6.5MP;Assistant:Google;Sound:Stereo
+Apple HomePod 2,299.00,Smart Home,Speaker:High-excursion woofer;Connectivity:Wi-Fi 6 + Bluetooth 5.0;Assistant:Siri;Color:White;Protocol:Matter
+Arlo Pro 5S,249.00,Smart Home,Resolution:2K HDR;Color Night Vision:Yes;Spotlight:Yes;Weatherproof:IP65;Storage:Cloud + local
+Ring Video Doorbell Pro 2,249.00,Smart Home,Resolution:1536p HD;FOV:150° horizontal;Features:3D motion detection;Power:Wired;Color:Satin Nickel
+Ecobee SmartThermostat Premium,249.00,Smart Home,Display:3.5 inch touch;Sensors:Built-in SmartSensor;Connectivity:Wi-Fi + Bluetooth;Protocol:Matter;Assistant:Alexa
+iRobot Roomba j9+,899.00,Smart Home,Navigation:PrecisionVision;Auto-empty:Yes;Mapping:3D;Connectivity:Wi-Fi;Suction:100 CFM
+TP-Link Deco XE75 Pro,349.00,Smart Home,Standard:Wi-Fi 6E;Coverage:5400 sq ft;Ports:2.5G Ethernet;Protocol:Matter;Nodes:3 pack
+Meross Smart Garage Door Opener,39.00,Smart Home,Connectivity:Wi-Fi 2.4GHz;Protocol:Matter;Assistant:Alexa + Google;Power:AC adapter;App:Meross
+Apple Watch Ultra 2,799.00,Wearables,Display:49mm Always-on Retina;GPS:Dual-frequency;Battery:60 hours;Waterproof:100m;Chip:S9
+Samsung Galaxy Watch 7,299.00,Wearables,Display:44mm Super AMOLED;GPS:Yes;Battery:40 hours;Waterproof:5ATM;Chip:Exynos W1000
+Garmin Fenix 8,899.00,Wearables,Display:1.4 inch MIP + AMOLED;GPS:Multi-band;Battery:16 days;Waterproof:10ATM;Maps:Topographic
+Fitbit Charge 6,159.00,Wearables,Display:AMOLED;GPS:Built-in;Battery:7 days;Waterproof:5ATM;ECG:Yes
+Whoop 4.0,239.00,Wearables,Sensors:5-LED optical;Battery:4 days;Waterproof:IP68;Data:Strain + Recovery;Form:Strap
+Oura Ring Gen 4,349.00,Wearables,Material:Titanium;Sensors:PPG + NTC;Battery:8 days;Waterproof:100m;Size:6-13
+Google Pixel Watch 3,349.00,Wearables,Display:45mm AMOLED;GPS:Multi-path;Battery:24 hours;Waterproof:5ATM;Chip:Snapdragon W5+
+Polar Vantage V3,599.00,Wearables,Display:1.39 inch AMOLED;GPS:Dual-band;Battery:140 hours;Waterproof:10ATM;Sensors:Optical + ECG
+Amazfit Falcon,499.00,Wearables,Display:1.28 inch AMOLED;GPS:5 systems;Battery:20 days;Waterproof:10ATM;Material:Titanium
+COROS PACE 3,229.00,Wearables,Display:1.2 inch MIP;GPS:Dual-frequency;Battery:38 hours GPS;Waterproof:5ATM;Weight:30g
+Apple iPad Pro 13,1299.00,Tablets,Display:13 inch Ultra Retina XDR;Chip:Apple M4;Storage:256GB;Connectivity:Wi-Fi 6E;Pencil:Apple Pencil Pro
+Samsung Galaxy Tab S10 Ultra,1199.00,Tablets,Display:14.6 inch Dynamic AMOLED;Chip:Snapdragon 8 Gen 3;RAM:12GB;Storage:256GB;S Pen:Included
+Microsoft Surface Pro 11,1199.00,Tablets,Display:13 inch PixelSense Flow;Chip:Snapdragon X Elite;RAM:16GB;Storage:256GB;OS:Windows 11
+Lenovo Tab P12 Pro,699.00,Tablets,Display:12.6 inch AMOLED 2K;Chip:Snapdragon 870;RAM:8GB;Storage:256GB;Battery:10200mAh
+Amazon Fire Max 11,229.00,Tablets,Display:11 inch 2000x1200;Chip:Octa-core 2.2GHz;RAM:4GB;Storage:64GB;Battery:14 hours
+Xiaomi Pad 7 Pro,549.00,Tablets,Display:12.1 inch LCD 144Hz;Chip:Snapdragon 8s Gen 3;RAM:8GB;Storage:256GB;Battery:10000mAh
+Huawei MatePad Pro 13.2,899.00,Tablets,Display:13.2 inch OLED 144Hz;Chip:Kirin 9000S;RAM:12GB;Storage:256GB;Stylus:M-Pencil 3
+OnePlus Pad 2,549.00,Tablets,Display:12.1 inch LCD 144Hz;Chip:Snapdragon 8 Gen 3;RAM:12GB;Storage:256GB;Battery:9510mAh
+Realme Pad X,299.00,Tablets,Display:11 inch LCD 120Hz;Chip:Snapdragon 695;RAM:6GB;Storage:128GB;Battery:8360mAh
+Google Pixel Tablet,499.00,Tablets,Display:10.95 inch LCD;Chip:Google Tensor G2;RAM:8GB;Storage:128GB;Dock:Charging speaker dock
+LG OLED evo C4 55,1299.00,TV & Displays,Display:55 inch OLED evo;Resolution:4K 144Hz;HDR:Dolby Vision IQ;Sound:60W 2.2.2ch;Smart:webOS 24
+Samsung Neo QLED 8K 65,2999.00,TV & Displays,Display:65 inch Neo QLED;Resolution:8K 120Hz;HDR:HDR10+;Sound:70W 4.2.2ch;Smart:Tizen
+Sony Bravia XR A95L 65,2799.00,TV & Displays,Display:65 inch QD-OLED;Resolution:4K 120Hz;HDR:Dolby Vision;Sound:60W Acoustic Surface;Smart:Google TV
+Hisense U8N 65,999.00,TV & Displays,Display:65 inch Mini-LED ULED;Resolution:4K 144Hz;HDR:Dolby Vision IQ;Sound:60W;Smart:Google TV
+Samsung Odyssey OLED G9,1499.00,TV & Displays,Display:49 inch Dual QHD OLED;Refresh:240Hz;Response:0.03ms;HDR:DisplayHDR True Black 400;Curve:1800R
+LG UltraGear 27GX790A,799.00,TV & Displays,Display:27 inch OLED;Resolution:1440p 480Hz;Response:0.03ms;HDR:DisplayHDR True Black 400;G-Sync:Compatible
+Asus ROG Swift PG32UCDM,1299.00,TV & Displays,Display:32 inch OLED;Resolution:4K 240Hz;Response:0.03ms;HDR:DisplayHDR True Black 400;G-Sync:Ultimate
+Dell UltraSharp U3225QE,899.00,TV & Displays,Display:32 inch IPS Black;Resolution:4K 120Hz;Ports:Thunderbolt 4;HDR:DisplayHDR 600;Color:99% sRGB
+BenQ PD3225U,799.00,TV & Displays,Display:32 inch IPS;Resolution:4K 60Hz;Color:99% DCI-P3;Calibration:Factory;Ports:USB-C 90W
+TCL QM891G 85,1499.00,TV & Displays,Display:85 inch Mini-LED QLED;Resolution:4K 144Hz;HDR:Dolby Vision IQ;Sound:50W;Smart:Google TV
+Anker 737 Power Bank,149.00,Accessories,Capacity:24000mAh;Output:140W;Ports:2x USB-C + USB-A;Display:Smart;Weight:624g
+Belkin MagSafe 3-in-1 Charger,149.00,Accessories,Charging:MagSafe 15W + Watch + AirPods;Cable:USB-C;Material:Premium;Color:White;Compatible:iPhone 12+
+Samsung 990 Pro 2TB SSD,179.00,Accessories,Interface:PCIe 4.0 NVMe;Read:7450MB/s;Write:6900MB/s;Form factor:M.2 2280;DRAM:Yes
+Logitech MX Master 3S,99.00,Accessories,Connectivity:Bluetooth + USB receiver;DPI:200-8000;Battery:70 days;Silent:Yes;Scroll:MagSpeed
+Keychron Q6 Pro,199.00,Accessories,Layout:Full-size;Switch:Gateron G Pro Red;Material:Aluminum;Connectivity:Wireless + Wired;Backlight:RGB
+Anker USB-C Hub 13-in-1,79.00,Accessories,Ports:USB-C 100W + HDMI 4K + RJ45 + SD;Chipset:USB 3.2 Gen 2;Material:Aluminum;Cable:30cm;Compatible:USB-C
+SanDisk Extreme Pro 4TB,349.00,Accessories,Interface:USB 3.2 Gen 2;Read:2000MB/s;Write:2000MB/s;Rugged:IP55;Encryption:256-bit AES
+Elgato Stream Deck MK.2,149.00,Accessories,Keys:15 LCD;Connectivity:USB-C;Software:Stream Deck;Compatible:Windows + Mac;Customizable:Yes
+Rode NT-USB Mini,99.00,Accessories,Type:Condenser;Polar Pattern:Cardioid;Frequency:20Hz-20kHz;Connectivity:USB-C;Compatible:PC + Mac
+Razer Basilisk V3 Pro,139.00,Accessories,Connectivity:Wireless 2.4GHz + Bluetooth;DPI:100-30000;Buttons:11;Battery:90 hours;RGB:Chroma

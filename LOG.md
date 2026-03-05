@@ -12,3 +12,8 @@ Documents the development process, including AI prompts made.
 - Implemented event publisher, to prepare for the next phase. Decided to use Spring's ApplicationEventPublisher, which is a simple way of doing this. Alternatively, this could be implemented using messaging systems (Kafka?), using the outbox pattern to have reliable event publishing.
 - Had claude add mapstruct which I am familiar with, and I implemented the "get all products" handler myself.
 - Made claude implement the other handlers, and then generate tests for all these methods.
+- Made claude generate a list of fake products, in products.csv
+- Tried to load the CSV, but the IDE is not working. Running from the CLI does seem to work, but need to implement all the DB stuff now. 
+- A restart fixed it, so I made the Bootstrapper load the CSV on startup. Claude made some changes, so it is not my code anymore.
+- Created the repositories, and had claude generate tests for it.
+- Added elasticsearch to docker compose, so now I only have to implement the search functionality, and the indexing part.

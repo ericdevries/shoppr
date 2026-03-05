@@ -1,13 +1,15 @@
 package com.jdriven.shoprr.domain.model;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+
 import com.jdriven.shoprr.domain.event.PriceUpdatedEvent;
 import com.jdriven.shoprr.domain.event.ProductCreatedEvent;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 class ProductTest {
 

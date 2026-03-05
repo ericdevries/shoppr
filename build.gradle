@@ -40,6 +40,7 @@ compileJava.dependsOn tasks.openApiGenerate
 
 dependencies {
 	implementation 'org.openapitools:jackson-databind-nullable:0.2.6'
+	implementation 'com.opencsv:opencsv:5.10'
 	implementation 'org.mapstruct:mapstruct:1.6.3'
 	annotationProcessor 'org.mapstruct:mapstruct-processor:1.6.3'
 	implementation 'io.swagger.core.v3:swagger-annotations:2.2.28'

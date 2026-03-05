@@ -35,6 +35,11 @@ public class Product {
     return product;
   }
 
+  public static Product reconstitute(ProductId id, ProductName name, Category category, Price price,
+      List<ProductAttribute> attributes) {
+    return new Product(id, name, category, price, attributes);
+  }
+
 
   public void updatePrice(Price newPrice) {
     var oldPrice = this.price;
