@@ -26,7 +26,7 @@ public class ProductApplicationService {
     this.eventPublisher = eventPublisher;
   }
 
-  public void createProduct(CreateProductCommand command) {
+  public Product createProduct(CreateProductCommand command) {
     var category = categoryRepository.findByName(command.category())
         .orElseThrow( () -> new IllegalArgumentException("Category not found: " + command.category()));
 
@@ -42,6 +42,8 @@ public class ProductApplicationService {
     productRepository.save(product);
 
     product.getEvents().forEach(eventPublisher::publish);
+
+    return product;
   }
 
   public void updatePrice(UpdatePriceCommand command) {

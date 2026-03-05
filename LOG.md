@@ -10,4 +10,5 @@ Documents the development process, including AI prompts made.
 - Work on ProductApplicationService test, ask claude to generate the inmemory things.
 - Added 2 tests for createProduct.
 - Implemented event publisher, to prepare for the next phase. Decided to use Spring's ApplicationEventPublisher, which is a simple way of doing this. Alternatively, this could be implemented using messaging systems (Kafka?), using the outbox pattern to have reliable event publishing.
-- Had claude add mapstruct which I am familiar with, and I implemented the "get all products" handler.
+- Had claude add mapstruct which I am familiar with, and I implemented the "get all products" handler myself.
+- Made claude implement the other handlers, and then generate tests for all these methods.

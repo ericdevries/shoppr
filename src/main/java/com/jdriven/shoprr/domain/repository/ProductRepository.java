@@ -14,4 +14,5 @@ public interface ProductRepository {
   List<Product> findAllById(List<ProductId> ids);
 
   List<Product> findAll();
+
 }

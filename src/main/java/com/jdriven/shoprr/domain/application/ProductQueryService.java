@@ -3,6 +3,7 @@ package com.jdriven.shoprr.domain.application;
 import com.jdriven.shoprr.domain.model.Product;
 import com.jdriven.shoprr.domain.repository.ProductRepository;
 import java.util.List;
+import java.util.Optional;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -16,5 +17,13 @@ public class ProductQueryService {
 
   public List<Product> findAll() {
     return productRepository.findAll();
+  }
+
+  public Optional<Product> findById(String id) {
+    return productRepository.findById(id);
+  }
+
+  public List<Product> search(String query) {
+    return List.of();
   }
 }
