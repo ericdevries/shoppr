@@ -1,0 +1,67 @@
+package com.jdriven.shoprr.domain.application;
+
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import com.jdriven.shoprr.ProductEventPublisher;
+import com.jdriven.shoprr.domain.application.command.CreateProductCommand;
+import com.jdriven.shoprr.domain.application.command.CreateProductCommand.Attribute;
+import com.jdriven.shoprr.domain.model.Category;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
+
+class ProductApplicationServiceTest {
+
+  @Test
+  void createProduct() {
+    var categoryRepository = new InMemoryCategoryRepository();
+    categoryRepository.save(new Category(UUID.randomUUID(), "Vintage Hardware"));
+    var productRepository = new InMemoryProductRepository();
+    var service = new ProductApplicationService(
+        categoryRepository, productRepository, Mockito.mock(ProductEventPublisher.class)
+    );
+
+    service.createProduct(
+        new CreateProductCommand("Sony Walkman", new BigDecimal("95.90"), "Vintage Hardware",
+            List.of(
+                new Attribute("Media", "Cassette"),
+                new Attribute("Weight", "100g")
+            )
+        )
+    );
+
+    var products = new ArrayList<>(productRepository.store.values());
+    assert products.size() == 1;
+    var product = products.getFirst();
+    assert "Sony Walkman".equals(product.getName().name());
+    assert "Vintage Hardware".equals(product.getCategory().name());
+    assert new BigDecimal("95.90").equals(product.getPrice().price());
+    assert product.getAttributes().size() == 2;
+
+    assert "Media".equals(product.getAttributes().getFirst().name());
+    assert "Cassette".equals(product.getAttributes().getFirst().value());
+  }
+
+  @Test
+  void createProduct_throwsExceptionWhenCategoryCannotBeFound() {
+    var categoryRepository = new InMemoryCategoryRepository();
+    var productRepository = new InMemoryProductRepository();
+    var service = new ProductApplicationService(
+        categoryRepository, productRepository, Mockito.mock(ProductEventPublisher.class)
+    );
+
+    assertThrows(IllegalArgumentException.class, () ->
+        service.createProduct(
+            new CreateProductCommand("Sony Walkman", new BigDecimal("95.90"), "Vintage Hardware",
+                List.of())
+        )
+    );
+  }
+
+  @Test
+  void updatePrice() {
+  }
+}
