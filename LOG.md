@@ -18,3 +18,10 @@ Documents the development process, including AI prompts made.
 - Created the repositories, and had claude generate tests for it.
 - Added elasticsearch to docker compose, so now I only have to implement the search functionality, and the indexing part.
 - BTW, learned about the reconstitute thing that is a common term in DDD.
+- Moved code around to use the Ports
+- Add the PriceUpdater class, to mimic an external system that sends messages to update prices. This uses spring scheduling.
+- Added elasticsearch document and search functionality, plus indexing. Not yet hooked up the events.
+- Made everything work; had some issues with docker compose and elasticsearch, but it started working after explicitly mapping the ports. For some reason, the postgres container gets a random port assigned but not elasticsearch. Not sure why, but also out of time to dig in deeper.
+- Going to check if the claude generated versions are correct, it doesnt seem to use the latest versions.
+- First decided to add the swagger UI, because I keep forgetting the endpoints. Did not seem to work, spent an hour figuring out why not until I ran it from the command line, and then suddenly it worked. These IntelliJ synchronization issues are really annoying, quite often things do actually work, but IDEA disagrees. 
+- 

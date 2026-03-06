@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: shoprr
+  threads:
+    virtual:
+      enabled: true
+
+springdoc:
+  swagger-ui:
+    url: /openapi.yaml
+  api-docs:
+    enable: false
+
+logging:
+  level:
+    org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping: TRACE
+    org.springdoc: DEBUG

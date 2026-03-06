@@ -1,4 +1,4 @@
-package com.jdriven.shoprr.infra.repository;
+package com.jdriven.shoprr.infra.database;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;

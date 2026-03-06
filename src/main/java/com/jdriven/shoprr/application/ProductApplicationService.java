@@ -10,13 +10,17 @@ import com.jdriven.shoprr.domain.port.in.CreateProductUsecase;
 import com.jdriven.shoprr.domain.port.in.UpdatePriceUsecase;
 import com.jdriven.shoprr.domain.port.out.CategoryRepository;
 import com.jdriven.shoprr.domain.port.out.ProductRepository;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 @Service
 public class ProductApplicationService implements CreateProductUsecase, UpdatePriceUsecase {
 
-  private final CategoryRepository categoryRepository;
+  private final Logger logger = LoggerFactory.getLogger(ProductApplicationService.class);
+
   private final ProductRepository productRepository;
+  private final CategoryRepository categoryRepository;
   private final ProductEventPublisher eventPublisher;
 
   public ProductApplicationService(CategoryRepository categoryRepository,
@@ -31,6 +35,8 @@ public class ProductApplicationService implements CreateProductUsecase, UpdatePr
     var category = categoryRepository.findByName(command.category())
         .orElseThrow(
             () -> new IllegalArgumentException("Category not found: " + command.category()));
+
+    logger.info("Creating product with name {} and category {}", command.name(), category.name());
 
     var product = Product.create(
         ProductId.create(),
@@ -50,6 +56,9 @@ public class ProductApplicationService implements CreateProductUsecase, UpdatePr
 
   @Override
   public void updatePrice(UpdatePriceUsecase.Command command) {
+    logger.info("Updating price for product with id {} to {}", command.productId(),
+        command.price());
+
     var product = productRepository.findById(command.productId().toString())
         .orElseThrow(
             () -> new IllegalArgumentException("Product not found: " + command.productId()));

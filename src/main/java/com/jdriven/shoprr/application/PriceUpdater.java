@@ -4,12 +4,14 @@ import com.jdriven.shoprr.domain.port.in.UpdatePriceUsecase.Command;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.stereotype.Component;
 
 /**
  * This is a class that will update prices every 10 seconds. In a real system, this would not exist,
  * but for the sake of testing this we can pretend this is some kind of service that retrieves
  * messages, and forwards these as commands to the application.
  */
+@Component
 public class PriceUpdater {
 
   private final ProductQueryService productQueryService;
@@ -25,6 +27,8 @@ public class PriceUpdater {
   public void updatePrices() {
     var products = productQueryService.findAll();
     var commands = products.stream().filter(item -> Math.random() < 0.1).map(item -> {
+
+      // set the price to random value between 90% and 110% of the original
       var newPrice = item.getPrice().price()
           .multiply(BigDecimal.valueOf(0.9 + Math.random() * 0.2))
           .setScale(2, RoundingMode.HALF_UP);

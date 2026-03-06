@@ -2,6 +2,7 @@ package com.jdriven.shoprr.application;
 
 import com.jdriven.shoprr.domain.model.Product;
 import com.jdriven.shoprr.domain.port.out.ProductRepository;
+import com.jdriven.shoprr.domain.port.out.ProductSearchPort;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.stereotype.Service;
@@ -10,9 +11,12 @@ import org.springframework.stereotype.Service;
 public class ProductQueryService {
 
   private final ProductRepository productRepository;
+  private final ProductSearchPort productSearchPort;
 
-  public ProductQueryService(ProductRepository productRepository) {
+  public ProductQueryService(ProductRepository productRepository,
+      ProductSearchPort productSearchPort) {
     this.productRepository = productRepository;
+    this.productSearchPort = productSearchPort;
   }
 
   public List<Product> findAll(Integer limit) {
@@ -28,6 +32,6 @@ public class ProductQueryService {
   }
 
   public List<Product> search(String query) {
-    return List.of();
+    return productSearchPort.search(query);
   }
 }

@@ -1,4 +1,4 @@
-package com.jdriven.shoprr.infra.repository;
+package com.jdriven.shoprr.infra.database;
 
 import com.jdriven.shoprr.domain.model.Category;
 import com.jdriven.shoprr.domain.model.Price;
