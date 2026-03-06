@@ -1,4 +1,4 @@
-package com.jdriven.shoprr.domain.repository;
+package com.jdriven.shoprr.domain.port.out;
 
 import com.jdriven.shoprr.domain.model.Category;
 import java.util.List;

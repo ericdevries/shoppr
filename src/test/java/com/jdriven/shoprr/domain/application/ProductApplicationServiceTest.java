@@ -3,9 +3,11 @@ package com.jdriven.shoprr.domain.application;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import com.jdriven.shoprr.ProductEventPublisher;
-import com.jdriven.shoprr.domain.application.command.CreateProductCommand;
-import com.jdriven.shoprr.domain.application.command.CreateProductCommand.Attribute;
+import com.jdriven.shoprr.application.ProductApplicationService;
 import com.jdriven.shoprr.domain.model.Category;
+import com.jdriven.shoprr.domain.port.in.CreateProductUsecase;
+import com.jdriven.shoprr.domain.port.in.CreateProductUsecase.Attribute;
+import com.jdriven.shoprr.domain.port.in.CreateProductUsecase.Command;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -25,7 +27,7 @@ class ProductApplicationServiceTest {
     );
 
     service.createProduct(
-        new CreateProductCommand("Sony Walkman", new BigDecimal("95.90"), "Vintage Hardware",
+        new Command("Sony Walkman", new BigDecimal("95.90"), "Vintage Hardware",
             List.of(
                 new Attribute("Media", "Cassette"),
                 new Attribute("Weight", "100g")
@@ -55,7 +57,7 @@ class ProductApplicationServiceTest {
 
     assertThrows(IllegalArgumentException.class, () ->
         service.createProduct(
-            new CreateProductCommand("Sony Walkman", new BigDecimal("95.90"), "Vintage Hardware",
+            new CreateProductUsecase.Command("Sony Walkman", new BigDecimal("95.90"), "Vintage Hardware",
                 List.of())
         )
     );

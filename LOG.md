@@ -17,3 +17,4 @@ Documents the development process, including AI prompts made.
 - A restart fixed it, so I made the Bootstrapper load the CSV on startup. Claude made some changes, so it is not my code anymore.
 - Created the repositories, and had claude generate tests for it.
 - Added elasticsearch to docker compose, so now I only have to implement the search functionality, and the indexing part.
+- BTW, learned about the reconstitute thing that is a common term in DDD.

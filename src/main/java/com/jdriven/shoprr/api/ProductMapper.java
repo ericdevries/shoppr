@@ -4,7 +4,7 @@ import com.jdriven.shoprr.api.model.Category;
 import com.jdriven.shoprr.api.model.CreateProductRequest;
 import com.jdriven.shoprr.api.model.Product;
 import com.jdriven.shoprr.api.model.ProductAttribute;
-import com.jdriven.shoprr.domain.application.command.CreateProductCommand;
+import com.jdriven.shoprr.domain.port.in.CreateProductUsecase;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 
@@ -20,8 +20,8 @@ public interface ProductMapper {
 
     ProductAttribute toApiModel(com.jdriven.shoprr.domain.model.ProductAttribute attribute);
 
-    CreateProductCommand toCommand(CreateProductRequest request);
+    CreateProductUsecase.Command toCommand(CreateProductRequest request);
 
     @Mapping(source = "value", target = "description")
-    CreateProductCommand.Attribute toAttribute(ProductAttribute attribute);
+    CreateProductUsecase.Attribute toAttribute(ProductAttribute attribute);
 }

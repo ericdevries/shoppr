@@ -6,8 +6,9 @@ import com.jdriven.shoprr.domain.model.Product;
 import com.jdriven.shoprr.domain.model.ProductAttribute;
 import com.jdriven.shoprr.domain.model.ProductId;
 import com.jdriven.shoprr.domain.model.ProductName;
-import com.jdriven.shoprr.domain.repository.ProductRepository;
+import com.jdriven.shoprr.domain.port.out.ProductRepository;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -112,8 +113,16 @@ public class PostgresProductRepository implements ProductRepository {
   }
 
   @Override
-  public List<Product> findAll() {
-    var rows = jdbc.query(SELECT_PRODUCTS + "LIMIT 10", ROW_MAPPER);
+  public List<Product> findAll(Integer limit) {
+    var query = SELECT_PRODUCTS;
+    var params = new HashMap<String, Object>();
+
+    if (limit != null) {
+      query += "LIMIT :limit";
+      params.put("limit", limit);
+    }
+
+    var rows = jdbc.query(query, params, ROW_MAPPER);
     if (rows.isEmpty()) {
       return List.of();
     }
@@ -122,6 +131,11 @@ public class PostgresProductRepository implements ProductRepository {
     return rows.stream()
         .map(p -> reconstitute(p, attributes.getOrDefault(p.getId().id(), List.of())))
         .toList();
+  }
+
+  @Override
+  public List<Product> findAll() {
+    return findAll(null);
   }
 
   private Map<UUID, List<ProductAttribute>> fetchAttributes(List<UUID> productIds) {

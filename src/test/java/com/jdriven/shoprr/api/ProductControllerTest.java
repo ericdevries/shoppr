@@ -13,8 +13,8 @@ import com.jdriven.shoprr.api.model.Category;
 import com.jdriven.shoprr.api.model.Product;
 import com.jdriven.shoprr.api.model.ProductAttribute;
 import com.jdriven.shoprr.api.model.UpdatePriceRequest;
-import com.jdriven.shoprr.domain.application.ProductApplicationService;
-import com.jdriven.shoprr.domain.application.ProductQueryService;
+import com.jdriven.shoprr.application.ProductApplicationService;
+import com.jdriven.shoprr.application.ProductQueryService;
 import com.jdriven.shoprr.domain.model.Price;
 import com.jdriven.shoprr.domain.model.ProductId;
 import com.jdriven.shoprr.domain.model.ProductName;
@@ -100,7 +100,7 @@ class ProductControllerTest {
     @Test
     void getProducts_returnsListOfProducts() throws Exception {
         var domain = domainProduct();
-        when(queryService.findAll()).thenReturn(List.of(domain));
+        when(queryService.findAll(10)).thenReturn(List.of(domain));
         when(mapper.toApiModel(domain)).thenReturn(apiProduct());
 
         mockMvc.perform(get("/products"))

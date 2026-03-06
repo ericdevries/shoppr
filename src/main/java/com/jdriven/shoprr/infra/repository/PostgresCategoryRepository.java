@@ -1,7 +1,7 @@
 package com.jdriven.shoprr.infra.repository;
 
 import com.jdriven.shoprr.domain.model.Category;
-import com.jdriven.shoprr.domain.repository.CategoryRepository;
+import com.jdriven.shoprr.domain.port.out.CategoryRepository;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;

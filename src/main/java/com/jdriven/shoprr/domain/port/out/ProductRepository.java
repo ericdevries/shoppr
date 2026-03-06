@@ -1,4 +1,4 @@
-package com.jdriven.shoprr.domain.repository;
+package com.jdriven.shoprr.domain.port.out;
 
 import com.jdriven.shoprr.domain.model.Product;
 import com.jdriven.shoprr.domain.model.ProductId;
@@ -12,6 +12,8 @@ public interface ProductRepository {
   Optional<Product> findById(String id);
 
   List<Product> findAllById(List<ProductId> ids);
+
+  List<Product> findAll(Integer limit);
 
   List<Product> findAll();
 

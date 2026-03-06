@@ -1,11 +1,11 @@
 package com.jdriven.shoprr.infra;
 
-import com.jdriven.shoprr.domain.application.ProductApplicationService;
-import com.jdriven.shoprr.domain.application.ProductQueryService;
-import com.jdriven.shoprr.domain.application.command.CreateProductCommand;
-import com.jdriven.shoprr.domain.application.command.CreateProductCommand.Attribute;
+import com.jdriven.shoprr.application.ProductApplicationService;
+import com.jdriven.shoprr.application.ProductQueryService;
 import com.jdriven.shoprr.domain.model.Category;
-import com.jdriven.shoprr.domain.repository.CategoryRepository;
+import com.jdriven.shoprr.domain.port.in.CreateProductUsecase.Attribute;
+import com.jdriven.shoprr.domain.port.in.CreateProductUsecase.Command;
+import com.jdriven.shoprr.domain.port.out.CategoryRepository;
 import com.opencsv.CSVReaderBuilder;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
@@ -63,7 +63,7 @@ public class Bootstrapper implements ApplicationRunner {
 
       for (String[] r : rows) {
         productApplicationService.createProduct(
-            new CreateProductCommand(r[0], new BigDecimal(r[1]), r[2], parseAttributes(r[3]))
+            new Command(r[0], new BigDecimal(r[1]), r[2], parseAttributes(r[3]))
         );
       }
     }

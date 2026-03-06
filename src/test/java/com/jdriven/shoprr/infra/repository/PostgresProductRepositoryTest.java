@@ -19,10 +19,12 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.transaction.annotation.Transactional;
 
 @Import(TestcontainersConfiguration.class)
 @SpringBootTest
+@ActiveProfiles("test")
 @Transactional
 class PostgresProductRepositoryTest {
 
@@ -80,7 +82,7 @@ class PostgresProductRepositoryTest {
             new ProductId(UUID.randomUUID()), new ProductName("Phone"), category,
             new Price(new BigDecimal("799.00")), List.of()));
 
-        var all = productRepository.findAll();
+        var all = productRepository.findAll(null);
 
         assertTrue(all.size() >= 2);
         assertTrue(all.stream().anyMatch(p -> p.getName().name().equals("Tablet")));

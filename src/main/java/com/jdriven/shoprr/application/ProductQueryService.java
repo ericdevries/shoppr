@@ -1,7 +1,7 @@
-package com.jdriven.shoprr.domain.application;
+package com.jdriven.shoprr.application;
 
 import com.jdriven.shoprr.domain.model.Product;
-import com.jdriven.shoprr.domain.repository.ProductRepository;
+import com.jdriven.shoprr.domain.port.out.ProductRepository;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.stereotype.Service;
@@ -13,6 +13,10 @@ public class ProductQueryService {
 
   public ProductQueryService(ProductRepository productRepository) {
     this.productRepository = productRepository;
+  }
+
+  public List<Product> findAll(Integer limit) {
+    return productRepository.findAll(limit);
   }
 
   public List<Product> findAll() {

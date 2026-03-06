@@ -2,7 +2,7 @@ package com.jdriven.shoprr.domain.application;
 
 import com.jdriven.shoprr.domain.model.Product;
 import com.jdriven.shoprr.domain.model.ProductId;
-import com.jdriven.shoprr.domain.repository.ProductRepository;
+import com.jdriven.shoprr.domain.port.out.ProductRepository;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -30,6 +30,11 @@ class InMemoryProductRepository implements ProductRepository {
       Optional.ofNullable(store.get(id.id().toString())).ifPresent(result::add);
     }
     return result;
+  }
+
+  @Override
+  public List<Product> findAll(Integer limit) {
+    return findAll().stream().limit(limit).toList();
   }
 
   @Override
