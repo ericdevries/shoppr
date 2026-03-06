@@ -113,7 +113,7 @@ public class PostgresProductRepository implements ProductRepository {
 
   @Override
   public List<Product> findAll() {
-    var rows = jdbc.query(SELECT_PRODUCTS, ROW_MAPPER);
+    var rows = jdbc.query(SELECT_PRODUCTS + "LIMIT 10", ROW_MAPPER);
     if (rows.isEmpty()) {
       return List.of();
     }
