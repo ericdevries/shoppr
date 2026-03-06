@@ -24,4 +24,4 @@ Documents the development process, including AI prompts made.
 - Made everything work; had some issues with docker compose and elasticsearch, but it started working after explicitly mapping the ports. For some reason, the postgres container gets a random port assigned but not elasticsearch. Not sure why, but also out of time to dig in deeper.
 - Going to check if the claude generated versions are correct, it doesnt seem to use the latest versions.
 - First decided to add the swagger UI, because I keep forgetting the endpoints. Did not seem to work, spent an hour figuring out why not until I ran it from the command line, and then suddenly it worked. These IntelliJ synchronization issues are really annoying, quite often things do actually work, but IDEA disagrees. 
-- 
+- Going to have claude generate tests for things added after the previous time I did this.

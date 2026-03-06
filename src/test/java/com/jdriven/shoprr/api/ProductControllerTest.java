@@ -1,6 +1,7 @@
 package com.jdriven.shoprr.api;
 
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -47,6 +48,7 @@ class ProductControllerTest {
     void setUp() {
         mockMvc = MockMvcBuilders
             .standaloneSetup(new ProductController(applicationService, queryService, mapper))
+            .setControllerAdvice(new ApiExceptionHandler())
             .build();
     }
 
@@ -95,6 +97,27 @@ class ProductControllerTest {
             .andExpect(status().isCreated())
             .andExpect(jsonPath("$.id").value(PRODUCT_ID.toString()))
             .andExpect(jsonPath("$.name").value("Sony Walkman"));
+    }
+
+    @Test
+    void createProduct_returns400WhenCategoryNotFound() throws Exception {
+        when(mapper.toCommand(any())).thenReturn(null);
+        when(applicationService.createProduct(any()))
+            .thenThrow(new IllegalArgumentException("Category not found: Unknown"));
+
+        var body = """
+            {
+              "name": "Sony Walkman",
+              "price": 95.90,
+              "category": "Unknown",
+              "attributes": []
+            }
+            """;
+
+        mockMvc.perform(post("/products")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(body))
+            .andExpect(status().isBadRequest());
     }
 
     @Test
