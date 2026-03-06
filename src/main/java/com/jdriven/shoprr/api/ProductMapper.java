@@ -11,17 +11,17 @@ import org.mapstruct.Mapping;
 @Mapper(componentModel = "spring")
 public interface ProductMapper {
 
-    @Mapping(source = "id.id", target = "id")
-    @Mapping(source = "name.name", target = "name")
-    @Mapping(source = "price.price", target = "price")
-    Product toApiModel(com.jdriven.shoprr.domain.model.Product product);
+  @Mapping(source = "id.id", target = "id")
+  @Mapping(source = "name.name", target = "name")
+  @Mapping(source = "price.price", target = "price")
+  Product toApiModel(com.jdriven.shoprr.domain.model.Product product);
 
-    Category toApiModel(com.jdriven.shoprr.domain.model.Category category);
+  Category toApiModel(com.jdriven.shoprr.domain.model.Category category);
 
-    ProductAttribute toApiModel(com.jdriven.shoprr.domain.model.ProductAttribute attribute);
+  ProductAttribute toApiModel(com.jdriven.shoprr.domain.model.ProductAttribute attribute);
 
-    CreateProductUsecase.Command toCommand(CreateProductRequest request);
+  CreateProductUsecase.Command toCommand(CreateProductRequest request);
 
-    @Mapping(source = "value", target = "description")
-    CreateProductUsecase.Attribute toAttribute(ProductAttribute attribute);
+  @Mapping(source = "value", target = "description")
+  CreateProductUsecase.Attribute toAttribute(ProductAttribute attribute);
 }

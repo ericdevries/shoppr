@@ -183,7 +183,7 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/ProductAttribute'
-          default: []
+          default: [ ]
 
     UpdatePriceRequest:
       type: object

@@ -1,11 +1,13 @@
-CREATE TABLE category (
-    id   UUID        NOT NULL,
+CREATE TABLE category
+(
+    id   UUID         NOT NULL,
     name VARCHAR(255) NOT NULL,
     CONSTRAINT pk_category PRIMARY KEY (id),
     CONSTRAINT uq_category_name UNIQUE (name)
 );
 
-CREATE TABLE product (
+CREATE TABLE product
+(
     id          UUID           NOT NULL,
     name        VARCHAR(255)   NOT NULL,
     category_id UUID           NOT NULL,
@@ -14,7 +16,8 @@ CREATE TABLE product (
     CONSTRAINT fk_product_category FOREIGN KEY (category_id) REFERENCES category (id)
 );
 
-CREATE TABLE product_attribute (
+CREATE TABLE product_attribute
+(
     product_id UUID         NOT NULL,
     name       VARCHAR(255) NOT NULL,
     value      VARCHAR(255) NOT NULL,

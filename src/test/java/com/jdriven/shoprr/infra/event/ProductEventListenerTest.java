@@ -19,34 +19,35 @@ import org.mockito.junit.jupiter.MockitoExtension;
 @ExtendWith(MockitoExtension.class)
 class ProductEventListenerTest {
 
-    @Mock ProductSearchPort productSearchPort;
+  @Mock
+  ProductSearchPort productSearchPort;
 
-    ProductEventListener listener;
+  ProductEventListener listener;
 
-    @BeforeEach
-    void setUp() {
-        listener = new ProductEventListener(productSearchPort);
-    }
+  @BeforeEach
+  void setUp() {
+    listener = new ProductEventListener(productSearchPort);
+  }
 
-    @Test
-    void onProductCreated_indexesProduct() {
-        var productId = new ProductId(UUID.randomUUID());
-        var event = new ProductCreatedEvent(productId, Instant.now());
+  @Test
+  void onProductCreated_indexesProduct() {
+    var productId = new ProductId(UUID.randomUUID());
+    var event = new ProductCreatedEvent(productId, Instant.now());
 
-        listener.onProductCreated(event);
+    listener.onProductCreated(event);
 
-        verify(productSearchPort).index(productId);
-    }
+    verify(productSearchPort).index(productId);
+  }
 
-    @Test
-    void onPriceUpdated_reIndexesProduct() {
-        var productId = new ProductId(UUID.randomUUID());
-        var oldPrice = new Price(BigDecimal.TEN);
-        var newPrice = new Price(new BigDecimal("5.00"));
-        var event = new PriceUpdatedEvent(productId, oldPrice, newPrice, Instant.now());
+  @Test
+  void onPriceUpdated_reIndexesProduct() {
+    var productId = new ProductId(UUID.randomUUID());
+    var oldPrice = new Price(BigDecimal.TEN);
+    var newPrice = new Price(new BigDecimal("5.00"));
+    var event = new PriceUpdatedEvent(productId, oldPrice, newPrice, Instant.now());
 
-        listener.onPriceUpdated(event);
+    listener.onPriceUpdated(event);
 
-        verify(productSearchPort).index(productId);
-    }
+    verify(productSearchPort).index(productId);
+  }
 }

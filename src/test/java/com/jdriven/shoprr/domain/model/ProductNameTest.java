@@ -7,29 +7,29 @@ import org.junit.jupiter.api.Test;
 
 class ProductNameTest {
 
-    @Test
-    void createsWithValidName() {
-        var name = new ProductName("Widget");
-        assertEquals("Widget", name.name());
-    }
+  @Test
+  void createsWithValidName() {
+    var name = new ProductName("Widget");
+    assertEquals("Widget", name.name());
+  }
 
-    @Test
-    void rejectsNull() {
-        assertThrows(NullPointerException.class, () -> new ProductName(null));
-    }
+  @Test
+  void rejectsNull() {
+    assertThrows(NullPointerException.class, () -> new ProductName(null));
+  }
 
-    @Test
-    void rejectsBlank() {
-        assertThrows(IllegalArgumentException.class, () -> new ProductName("   "));
-    }
+  @Test
+  void rejectsBlank() {
+    assertThrows(IllegalArgumentException.class, () -> new ProductName("   "));
+  }
 
-    @Test
-    void rejectsEmpty() {
-        assertThrows(IllegalArgumentException.class, () -> new ProductName(""));
-    }
+  @Test
+  void rejectsEmpty() {
+    assertThrows(IllegalArgumentException.class, () -> new ProductName(""));
+  }
 
-    @Test
-    void equalityBasedOnName() {
-        assertEquals(new ProductName("Widget"), new ProductName("Widget"));
-    }
+  @Test
+  void equalityBasedOnName() {
+    assertEquals(new ProductName("Widget"), new ProductName("Widget"));
+  }
 }

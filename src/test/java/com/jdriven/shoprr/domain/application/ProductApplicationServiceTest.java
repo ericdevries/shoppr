@@ -64,7 +64,8 @@ class ProductApplicationServiceTest {
 
     assertThrows(IllegalArgumentException.class, () ->
         service.createProduct(
-            new CreateProductUsecase.Command("Sony Walkman", new BigDecimal("95.90"), "Vintage Hardware",
+            new CreateProductUsecase.Command("Sony Walkman", new BigDecimal("95.90"),
+                "Vintage Hardware",
                 List.of())
         )
     );
@@ -77,7 +78,8 @@ class ProductApplicationServiceTest {
     categoryRepository.save(new Category(UUID.randomUUID(), "Vintage Hardware"));
     var productRepository = new InMemoryProductRepository();
     var eventPublisher = Mockito.mock(ProductEventPublisher.class);
-    var service = new ProductApplicationService(categoryRepository, productRepository, eventPublisher);
+    var service = new ProductApplicationService(categoryRepository, productRepository,
+        eventPublisher);
 
     var product = Product.reconstitute(
         new ProductId(productId),
@@ -104,7 +106,8 @@ class ProductApplicationServiceTest {
     );
 
     assertThrows(IllegalArgumentException.class, () ->
-        service.updatePrice(new UpdatePriceUsecase.Command(UUID.randomUUID(), new BigDecimal("79.99")))
+        service.updatePrice(
+            new UpdatePriceUsecase.Command(UUID.randomUUID(), new BigDecimal("79.99")))
     );
   }
 }

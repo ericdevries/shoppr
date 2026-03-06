@@ -1,6 +1,7 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this
+repository.
 
 ## Build & Run Commands
 
@@ -57,24 +58,38 @@ com.jdriven.shoprr/
 ```
 
 **Key architectural rules:**
-- Domain layer (`domain/`) has no infrastructure dependencies — repositories and `ProductEventPublisher` are interfaces only
-- `Product` is the aggregate root; always use `Product.create()` static factory (constructor is package-private); use `Product.reconstitute()` when rehydrating from persistence
-- Domain events are collected on the aggregate (`product.getEvents()`) then published by the application service after persistence
-- All value objects (`Price`, `ProductId`, `ProductName`, `Category`, `ProductAttribute`) are immutable Java records with validation in compact constructors
-- API layer uses MapStruct (`ProductMapper`) to convert between domain model and generated API model classes
+
+- Domain layer (`domain/`) has no infrastructure dependencies — repositories and
+  `ProductEventPublisher` are interfaces only
+- `Product` is the aggregate root; always use `Product.create()` static factory (constructor is
+  package-private); use `Product.reconstitute()` when rehydrating from persistence
+- Domain events are collected on the aggregate (`product.getEvents()`) then published by the
+  application service after persistence
+- All value objects (`Price`, `ProductId`, `ProductName`, `Category`, `ProductAttribute`) are
+  immutable Java records with validation in compact constructors
+- API layer uses MapStruct (`ProductMapper`) to convert between domain model and generated API model
+  classes
 
 ## Infrastructure
 
-- **PostgreSQL**: Managed via `compose.yaml` for local dev (auto-started by Spring Boot Docker Compose integration); Testcontainers spins up a fresh container for tests
+- **PostgreSQL**: Managed via `compose.yaml` for local dev (auto-started by Spring Boot Docker
+  Compose integration); Testcontainers spins up a fresh container for tests
 - **Flyway**: Database migrations live in `src/main/resources/db/migration/`
-- **Bootstrapper**: Loads `src/main/resources/products.csv` on startup via OpenCSV; annotated `@Profile("!test")` so it does not run during tests
-- **Elasticsearch**: Declared as a dependency — integration not yet implemented (`search` query falls back to in-memory filtering)
+- **Bootstrapper**: Loads `src/main/resources/products.csv` on startup via OpenCSV; annotated
+  `@Profile("!test")` so it does not run during tests
+- **Elasticsearch**: Declared as a dependency — integration not yet implemented (`search` query
+  falls back to in-memory filtering)
 
 ## Testing
 
-Tests use `@SpringBootTest` + Testcontainers with `@ServiceConnection` for zero-config container wiring. No manual datasource config needed in tests — the `TestcontainersConfiguration` bean handles it.
+Tests use `@SpringBootTest` + Testcontainers with `@ServiceConnection` for zero-config container
+wiring. No manual datasource config needed in tests — the `TestcontainersConfiguration` bean handles
+it.
 
 Test layers:
-- **Unit tests** (`domain/model/`, `domain/application/`): plain JUnit 5, no Spring context; repositories faked with in-memory implementations
-- **Integration tests** (`infra/repository/`): `@SpringBootTest` + Testcontainers PostgreSQL; each test is `@Transactional` (auto-rollback)
+
+- **Unit tests** (`domain/model/`, `domain/application/`): plain JUnit 5, no Spring context;
+  repositories faked with in-memory implementations
+- **Integration tests** (`infra/repository/`): `@SpringBootTest` + Testcontainers PostgreSQL; each
+  test is `@Transactional` (auto-rollback)
 - **API tests** (`api/`): `@SpringBootTest` with `WebTestClient` against the full stack

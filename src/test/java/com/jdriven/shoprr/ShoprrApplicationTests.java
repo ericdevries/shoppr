@@ -10,8 +10,8 @@ import org.springframework.test.context.ActiveProfiles;
 @SpringBootTest
 class ShoprrApplicationTests {
 
-	@Test
-	void contextLoads() {
-	}
+  @Test
+  void contextLoads() {
+  }
 
 }

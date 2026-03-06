@@ -28,100 +28,103 @@ import org.mockito.junit.jupiter.MockitoExtension;
 @ExtendWith(MockitoExtension.class)
 class ElasticProductAdapterTest {
 
-    @Mock ElasticProductSearchRepository elasticRepo;
-    @Mock ProductRepository productRepository;
+  @Mock
+  ElasticProductSearchRepository elasticRepo;
+  @Mock
+  ProductRepository productRepository;
 
-    ElasticProductAdapter adapter;
+  ElasticProductAdapter adapter;
 
-    private static final UUID PRODUCT_UUID = UUID.fromString("00000000-0000-0000-0000-000000000001");
-    private static final UUID CATEGORY_UUID = UUID.fromString("00000000-0000-0000-0000-000000000002");
+  private static final UUID PRODUCT_UUID = UUID.fromString("00000000-0000-0000-0000-000000000001");
+  private static final UUID CATEGORY_UUID = UUID.fromString("00000000-0000-0000-0000-000000000002");
 
-    @BeforeEach
-    void setUp() {
-        adapter = new ElasticProductAdapter(elasticRepo, productRepository);
-    }
+  @BeforeEach
+  void setUp() {
+    adapter = new ElasticProductAdapter(elasticRepo, productRepository);
+  }
 
-    private Product testProduct() {
-        return Product.reconstitute(
-            new ProductId(PRODUCT_UUID),
-            new ProductName("Sony Walkman"),
-            new Category(CATEGORY_UUID, "Vintage Hardware"),
-            new Price(new BigDecimal("95.90")),
-            List.of(
-                new ProductAttribute("Media", "Cassette"),
-                new ProductAttribute("Weight", "100g")
-            )
-        );
-    }
+  private Product testProduct() {
+    return Product.reconstitute(
+        new ProductId(PRODUCT_UUID),
+        new ProductName("Sony Walkman"),
+        new Category(CATEGORY_UUID, "Vintage Hardware"),
+        new Price(new BigDecimal("95.90")),
+        List.of(
+            new ProductAttribute("Media", "Cassette"),
+            new ProductAttribute("Weight", "100g")
+        )
+    );
+  }
 
-    @Test
-    void index_savesDocumentWithCorrectFields() {
-        var product = testProduct();
-        when(productRepository.findById(PRODUCT_UUID.toString())).thenReturn(Optional.of(product));
+  @Test
+  void index_savesDocumentWithCorrectFields() {
+    var product = testProduct();
+    when(productRepository.findById(PRODUCT_UUID.toString())).thenReturn(Optional.of(product));
 
-        adapter.index(new ProductId(PRODUCT_UUID));
+    adapter.index(new ProductId(PRODUCT_UUID));
 
-        var captor = ArgumentCaptor.forClass(ProductDocument.class);
-        verify(elasticRepo).save(captor.capture());
-        var doc = captor.getValue();
+    var captor = ArgumentCaptor.forClass(ProductDocument.class);
+    verify(elasticRepo).save(captor.capture());
+    var doc = captor.getValue();
 
-        assertThat(doc.id()).isEqualTo(PRODUCT_UUID);
-        assertThat(doc.name()).isEqualTo("Sony Walkman");
-        assertThat(doc.category()).isEqualTo("Vintage Hardware");
-        assertThat(doc.categoryId()).isEqualTo(CATEGORY_UUID);
-        assertThat(doc.price()).isEqualByComparingTo(new BigDecimal("95.90"));
-        assertThat(doc.attributes()).hasSize(2);
-        assertThat(doc.attributes().getFirst().name()).isEqualTo("Media");
-        assertThat(doc.attributes().getFirst().value()).isEqualTo("Cassette");
-    }
+    assertThat(doc.id()).isEqualTo(PRODUCT_UUID);
+    assertThat(doc.name()).isEqualTo("Sony Walkman");
+    assertThat(doc.category()).isEqualTo("Vintage Hardware");
+    assertThat(doc.categoryId()).isEqualTo(CATEGORY_UUID);
+    assertThat(doc.price()).isEqualByComparingTo(new BigDecimal("95.90"));
+    assertThat(doc.attributes()).hasSize(2);
+    assertThat(doc.attributes().getFirst().name()).isEqualTo("Media");
+    assertThat(doc.attributes().getFirst().value()).isEqualTo("Cassette");
+  }
 
-    @Test
-    void index_buildsSearchableTextFromNameCategoryAndAttributes() {
-        var product = testProduct();
-        when(productRepository.findById(PRODUCT_UUID.toString())).thenReturn(Optional.of(product));
+  @Test
+  void index_buildsSearchableTextFromNameCategoryAndAttributes() {
+    var product = testProduct();
+    when(productRepository.findById(PRODUCT_UUID.toString())).thenReturn(Optional.of(product));
 
-        adapter.index(new ProductId(PRODUCT_UUID));
+    adapter.index(new ProductId(PRODUCT_UUID));
 
-        var captor = ArgumentCaptor.forClass(ProductDocument.class);
-        verify(elasticRepo).save(captor.capture());
-        var searchableText = captor.getValue().searchableText();
+    var captor = ArgumentCaptor.forClass(ProductDocument.class);
+    verify(elasticRepo).save(captor.capture());
+    var searchableText = captor.getValue().searchableText();
 
-        assertThat(searchableText).contains("Sony Walkman");
-        assertThat(searchableText).contains("Vintage Hardware");
-        assertThat(searchableText).contains("Media");
-        assertThat(searchableText).contains("Cassette");
-        assertThat(searchableText).contains("Weight");
-        assertThat(searchableText).contains("100g");
-    }
+    assertThat(searchableText).contains("Sony Walkman");
+    assertThat(searchableText).contains("Vintage Hardware");
+    assertThat(searchableText).contains("Media");
+    assertThat(searchableText).contains("Cassette");
+    assertThat(searchableText).contains("Weight");
+    assertThat(searchableText).contains("100g");
+  }
 
-    @Test
-    void index_throwsWhenProductNotFound() {
-        when(productRepository.findById(PRODUCT_UUID.toString())).thenReturn(Optional.empty());
+  @Test
+  void index_throwsWhenProductNotFound() {
+    when(productRepository.findById(PRODUCT_UUID.toString())).thenReturn(Optional.empty());
 
-        assertThatThrownBy(() -> adapter.index(new ProductId(PRODUCT_UUID)))
-            .isInstanceOf(IllegalArgumentException.class);
-    }
+    assertThatThrownBy(() -> adapter.index(new ProductId(PRODUCT_UUID)))
+        .isInstanceOf(IllegalArgumentException.class);
+  }
 
-    @Test
-    void search_returnsProductsFromRepository() {
-        var doc = new ProductDocument(PRODUCT_UUID, "Sony Walkman", "Vintage Hardware",
-            CATEGORY_UUID, new BigDecimal("95.90"), List.of(), "Sony Walkman Vintage Hardware");
-        var product = testProduct();
-        when(elasticRepo.findBySearchableText("walkman")).thenReturn(List.of(doc));
-        when(productRepository.findAllById(List.of(new ProductId(PRODUCT_UUID)))).thenReturn(List.of(product));
+  @Test
+  void search_returnsProductsFromRepository() {
+    var doc = new ProductDocument(PRODUCT_UUID, "Sony Walkman", "Vintage Hardware",
+        CATEGORY_UUID, new BigDecimal("95.90"), List.of(), "Sony Walkman Vintage Hardware");
+    var product = testProduct();
+    when(elasticRepo.findBySearchableText("walkman")).thenReturn(List.of(doc));
+    when(productRepository.findAllById(List.of(new ProductId(PRODUCT_UUID)))).thenReturn(
+        List.of(product));
 
-        var result = adapter.search("walkman");
+    var result = adapter.search("walkman");
 
-        assertThat(result).containsExactly(product);
-    }
+    assertThat(result).containsExactly(product);
+  }
 
-    @Test
-    void search_returnsEmptyListWhenNoResults() {
-        when(elasticRepo.findBySearchableText("nomatch")).thenReturn(List.of());
+  @Test
+  void search_returnsEmptyListWhenNoResults() {
+    when(elasticRepo.findBySearchableText("nomatch")).thenReturn(List.of());
 
-        var result = adapter.search("nomatch");
+    var result = adapter.search("nomatch");
 
-        assertThat(result).isEmpty();
-        verify(productRepository, never()).findAllById(any());
-    }
+    assertThat(result).isEmpty();
+    verify(productRepository, never()).findAllById(any());
+  }
 }
